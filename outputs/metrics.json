@@ -1,0 +1,77 @@
+{
+  "selected_model": "Decision Tree",
+  "rows": 3577,
+  "train_rows": 2506,
+  "validation_rows": 523,
+  "test_rows": 548,
+  "validation_mae": {
+    "Median baseline": 278259.6615678776,
+    "Linear Regression": 192942.2974135441,
+    "Decision Tree": 166666.01702792267
+  },
+  "test_mae": 166000.15126289523,
+  "test_baseline_mae": 263795.62226277374,
+  "test_median_absolute_error": 92060.43238095238,
+  "test_r2": 0.58220537582785,
+  "choices": {
+    "brand": [
+      "Ambassador",
+      "Audi",
+      "BMW",
+      "Chevrolet",
+      "Daewoo",
+      "Datsun",
+      "Fiat",
+      "Force",
+      "Ford",
+      "Honda",
+      "Hyundai",
+      "Isuzu",
+      "Jaguar",
+      "Jeep",
+      "Kia",
+      "Land",
+      "MG",
+      "Mahindra",
+      "Maruti",
+      "Mercedes-Benz",
+      "Mitsubishi",
+      "Nissan",
+      "OpelCorsa",
+      "Renault",
+      "Skoda",
+      "Tata",
+      "Toyota",
+      "Volkswagen",
+      "Volvo"
+    ],
+    "fuel": [
+      "CNG",
+      "Diesel",
+      "Electric",
+      "LPG",
+      "Petrol"
+    ],
+    "transmission": [
+      "Automatic",
+      "Manual"
+    ],
+    "owner": [
+      "First Owner",
+      "Fourth & Above Owner",
+      "Second Owner",
+      "Test Drive Car",
+      "Third Owner"
+    ]
+  },
+  "bounds": {
+    "year": [
+      1992,
+      2020
+    ],
+    "km_driven": [
+      101,
+      806599
+    ]
+  }
+}

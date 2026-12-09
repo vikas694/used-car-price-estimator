@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#192a27">
+<title>MotorValue · Used-car price estimator</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#172724;background:#f4f1e9;line-height:1.55;--ink:#192a27;--muted:#50615b;--paper:#fffdf7;--line:#dadcd1;--accent:#eff987}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #34927d;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:19px 0}
+.wordmark{font-size:1.13rem;font-weight:850;letter-spacing:-.04em;text-decoration:none}
+.wordmark span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;margin-right:7px;background:var(--ink);color:var(--accent);font-size:15px}
+nav{display:flex;gap:clamp(10px,3vw,24px);font-size:.87rem;font-weight:650}
+nav a{text-decoration:none}
+nav a:hover,.samples a:hover{text-decoration:underline}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);border-radius:25px;color:#fffdf7;padding:clamp(25px,6vw,62px)}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border:1px solid #92a99955;border-radius:50%;width:530px;height:530px;right:-125px;top:-179px;box-shadow:0 0 0 28px #92a99920,0 0 0 57px #92a99912;pointer-events:none}
+.hero::after{width:320px;height:320px;right:-20px;top:-74px;box-shadow:0 0 0 28px #92a99920}
+.kicker,.quote span{font-size:.73rem;font-weight:820;letter-spacing:.12em;text-transform:uppercase}
+.kicker{color:var(--accent);margin:0 0 10px}
+h1{margin:0;font-size:clamp(2.6rem,6.3vw,5.15rem);line-height:1.02;letter-spacing:-.072em;max-width:12ch}
+.hero p:last-child{margin:16px 0 0;color:#dce8dd;max-width:48ch}
+main{padding-bottom:32px}
+.samples{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:19px 0 13px}
+.samples span{font-size:.87rem;font-weight:750;margin-right:5px}
+.samples a{background:#e9ebe0;border:1px solid var(--line);border-radius:99px;padding:6px 12px;text-decoration:none;font-size:.83rem}
+.layout{display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:16px}
+.card{min-width:0;border:1px solid var(--line);background:var(--paper);padding:clamp(16px,3vw,27px);border-radius:19px}
+h2{margin:0;font-size:1.42rem;letter-spacing:-.045em}
+h3{margin:0;font-size:1.04rem;letter-spacing:-.025em}
+.hint,.empty p,.quote p,footer{color:var(--muted);font-size:.88rem}
+.hint{margin:4px 0 14px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px 13px}
+label{display:grid;gap:5px;min-width:0;font-size:.83rem;font-weight:700}
+input,select,button{font:inherit}
+input,select{width:100%;min-width:0;padding:9px;border:1px solid #b8c4b7;border-radius:8px;color:var(--ink);background:#fff}
+.asking{margin-top:14px}.asking small{color:var(--muted);font-weight:500}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+summary{cursor:pointer;font-weight:760;font-size:.91rem}
+details .fields{margin-top:12px}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+button,.download{padding:9px 14px;border-radius:8px;border:1px solid var(--ink);font-weight:760;cursor:pointer}
+.primary,.download{background:var(--ink);color:white}
+.secondary{background:#f3f4e8;color:var(--ink)}
+button:hover,.download:hover{filter:brightness(1.18)}
+.reset{font-size:.86rem;color:var(--muted);margin-left:auto}
+.result{scroll-margin-top:14px}
+.empty,.quote{background:#e8eddd;border-radius:13px;padding:15px;margin-top:12px}
+.empty p,.quote p{margin:4px 0 0}
+.quote{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.quote span{color:var(--muted)}
+.quote strong{font-size:clamp(1.35rem,3vw,2.15rem);letter-spacing:-.05em;white-space:nowrap}
+.insight{background:#f3f5d3;border-radius:8px;padding:9px 11px;margin:9px 0 0;font-size:.9rem}
+.download{display:inline-block;margin-top:12px;text-decoration:none;font-size:.84rem}
+.message{border-left:4px solid #a42d25;padding:7px 10px;background:#fff1e9;color:#75241e}
+.guide{margin-top:16px}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.guide-grid article{border-top:1px solid var(--line);padding-top:10px}
+.guide-grid p{margin:4px 0 0;color:var(--muted);font-size:.87rem}
+footer{padding:14px 0;border-top:1px solid var(--line)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.guide-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.wrap{width:calc(100% - 24px)}.top{flex-wrap:wrap}.fields{grid-template-columns:1fr}.quote{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+<a class="wordmark" href="/"><span aria-hidden="true">M</span>MotorValue</a>
+<nav aria-label="Page sections"><a href="#estimator">Estimator</a><a href="#buyer-checklist">Buyer checklist</a></nav>
+</header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<p class="kicker">Used-car prices in India</p>
+<h1 id="title">Used-car price estimator</h1>
+<p>Estimate a car’s selling price, check a seller’s asking price, or compare two cars side by side.</p>
+</section>
+<div class="samples" aria-label="Sample cars">
+<span>Load a sample</span>
+<a href="/?sample=city#estimator">2018 Maruti petrol</a>
+<a href="/?sample=commuter#estimator">2015 Hyundai diesel</a>
+<a href="/?sample=automatic#estimator">2019 Honda automatic</a>
+</div>
+<div class="layout">
+<section class="card" id="estimator" aria-labelledby="car-title">
+<h2 id="car-title">Car A · Vehicle details</h2>
+<p class="hint">Use the car’s registration and odometer details.</p>
+<form method="post" action="/estimate#results">
+<div class="fields">$car_a</div>
+<label class="asking">Seller’s asking price (₹) <small>Optional. Used to compare the asking price for Car A.</small>
+<input name="asking" type="number" inputmode="numeric" min="1" max="100000000" step="1" value="$asking" placeholder="e.g. 450000"></label>
+<div class="actions">
+<button class="primary" name="action" value="estimate" type="submit" formnovalidate>Estimate price</button>
+<a class="reset" href="/#estimator">Reset form</a>
+</div>
+<details $compare_open>
+<summary>Add Car B for comparison</summary>
+<div class="fields">$car_b</div>
+<div class="actions"><button class="secondary" name="action" value="compare" type="submit">Compare cars</button></div>
+</details>
+</form>
+</section>
+<section class="card result" id="results" aria-labelledby="results-title">
+<h2 id="results-title">Price estimates</h2>
+$message
+$result
+<p class="hint">Figures are in Indian rupees and reflect historical listings. Use them as a reference when comparing cars.</p>
+</section>
+</div>
+<section class="card guide" id="buyer-checklist" aria-labelledby="checklist-title">
+<h2 id="checklist-title">Before you buy</h2>
+<div class="guide-grid">
+<article><h3>Compare similar listings</h3><p>Look at the same variant, year, and mileage in your city. Trim and local demand can change the asking price.</p></article>
+<article><h3>Check the car’s history</h3><p>Review service records, previous ownership, and accident history. Inspect the car and take a test drive.</p></article>
+<article><h3>Budget for extra costs</h3><p>Allow for insurance, ownership transfer, and any repairs or maintenance due soon.</p></article>
+</div>
+</section>
+</main>
+<footer class="wrap">MotorValue · Historical used-car estimates for comparison and learning</footer>
+</body>
+</html>
